@@ -2,6 +2,8 @@ pipeline {
     parameters {
         choice(name: 'Navigateur', choices: ['chromium', 'firefox', 'webkit'], description: 'Choix de Navigateur')
         booleanParam(name: 'is_all_nav', defaultValue: true, description: 'Lancer dans tous les navigateurs')
+        choice(name: 'tag', choices: ['@smoke', '@ete'], description: 'Selon le tag')
+    
     }
     agent {
         docker
@@ -15,7 +17,6 @@ pipeline {
         stage('Installation des dépendances') {
             steps {
                 sh 'npm install'
-                // sh 'npx playwright install'
             }
         
         }
@@ -23,11 +24,10 @@ pipeline {
             steps {
                 script {
                     if (params.is_all_nav) {
-                        sh ''
-                        sh 'npx playwright test'
+                        sh 'npx playwright test' + ' --grep "' + params.tag + '"'
                     }
                     else {
-                        sh 'npx playwright test --project="' + params.Navigateur + '"'
+                        sh 'npx playwright test --grep "' + params.tag + '" --project="' + params.Navigateur + '"'
 
                     }
                 }
