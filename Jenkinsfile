@@ -14,7 +14,8 @@ pipeline {
     stages {
         stage('Installation des dépendances') {
             steps {
-                sh 'npx playwright install'
+                sh 'npm install'
+                // sh 'npx playwright install'
             }
         
         }
